@@ -540,7 +540,8 @@ with st.expander("Show the technical details"):
     st.markdown("**Model and settings**")
     st.write({"architecture": "EfficientNet-B0, transfer learning",
               "input size": "%d x %d" % (IMG_SIZE, IMG_SIZE),
-              "checkpoint epoch": epoch, "validation QWK": val_qwk,
+              "checkpoint epoch": epoch,
+              "validation QWK": (round(float(val_qwk), 4) if val_qwk is not None else None),
               "running on": dev, "temperature": temperature,
               "review thresholds": "%.2f / %.2f" % (t_auto, t_tech),
               "test accuracy": 0.8091, "test QWK": 0.8916})
